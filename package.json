@@ -1,0 +1,18 @@
+{
+  "name": "prismax-weekly-tracker",
+  "version": "0.1.0",
+  "description": "Community tweet tracker for PrismaX \u2014 weekly leaderboard, voting, daily X API sync",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "fetch": "node server/cli-fetch.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "node-cron": "^3.0.3"
+  }
+}

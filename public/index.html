@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrismaX Weekly Tracker</title>
+  <meta name="description" content="Track weekly PrismaX community signal on X — leaderboard, votes and a Hall of Fame. Resets every Monday 00:00 UTC." />
+  <link rel="icon" href="assets/logo-placeholder.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+
+  <!-- ───────── header ───────── -->
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img src="assets/logo-placeholder.svg" alt="PrismaX" class="brand-logo" id="brandLogo" />
+      <span class="brand-name">PrismaX <em data-i18n="brand.suffix">Tracker</em></span>
+    </a>
+    <div class="header-right">
+      <span class="week-chip mono" id="weekChip">····-W··</span>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-active">EN</button>
+        <button type="button" data-lang="fa">فا</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ───────── hero ───────── -->
+    <section class="hero">
+      <canvas id="armCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow mono" data-i18n="hero.eyebrow">WEEKLY SIGNAL</p>
+        <h1 class="hero-title" data-i18n="hero.title">Who is amplifying PrismaX this week?</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Every tweet about PrismaX is tracked, scored and ranked. The board resets every Monday — same fight, new week.</p>
+
+        <div class="countdown" aria-live="polite">
+          <p class="countdown-label mono" data-i18n="hero.resetIn">BOARD RESETS IN</p>
+          <div class="countdown-digits mono num" id="countdown">
+            <span><b id="cdD">--</b><i data-i18n="time.d">D</i></span>
+            <span class="sep">:</span>
+            <span><b id="cdH">--</b><i data-i18n="time.h">H</i></span>
+            <span class="sep">:</span>
+            <span><b id="cdM">--</b><i data-i18n="time.m">M</i></span>
+            <span class="sep">:</span>
+            <span><b id="cdS">--</b><i data-i18n="time.s">S</i></span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#vote" class="btn btn-solid" data-i18n="hero.cta1">Vote for best content</a>
+          <a href="#leaderboard" class="btn btn-ghost" data-i18n="hero.cta2">See the board</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── telemetry strip ───────── -->
+    <section class="telemetry mono" id="telemetry">
+      <div class="cell"><i data-i18n="tele.tweets">TWEETS</i><b class="num" id="stTweets">—</b></div>
+      <div class="cell"><i data-i18n="tele.voices">VOICES</i><b class="num" id="stVoices">—</b></div>
+      <div class="cell"><i data-i18n="tele.engagement">ENGAGEMENT</i><b class="num" id="stEngage">—</b></div>
+      <div class="cell"><i data-i18n="tele.votes">VOTES</i><b class="num" id="stVotes">—</b></div>
+      <div class="cell sync"><i data-i18n="tele.sync">LAST SYNC</i><b id="stSync" class="num">—</b><span class="demo-flag" id="demoFlag" hidden data-i18n="tele.demo">DEMO DATA</span></div>
+    </section>
+
+    <!-- ───────── leaderboard ───────── -->
+    <section class="section" id="leaderboard">
+      <div class="section-head">
+        <h2 data-i18n="lb.title">Weekly leaderboard</h2>
+        <p class="section-sub" data-i18n="lb.sub">Total engagement score per author. Likes, replies, quotes and reposts — weighted, summed, ranked.</p>
+      </div>
+      <ol class="board" id="boardList">
+        <li class="board-empty" data-i18n="common.loading">Loading…</li>
+      </ol>
+    </section>
+
+    <!-- ───────── voting ───────── -->
+    <section class="section" id="vote">
+      <div class="section-head">
+        <h2 data-i18n="vote.title">Best content of the week</h2>
+        <p class="section-sub" data-i18n="vote.sub">One vote per person per week. You can move your vote until the board resets. The winner enters the Hall of Fame as the Community Pick.</p>
+      </div>
+      <div class="vote-grid" id="voteGrid"></div>
+    </section>
+
+    <!-- ───────── feed ───────── -->
+    <section class="section" id="feed">
+      <div class="section-head">
+        <h2 data-i18n="feed.title">Latest from the week</h2>
+        <p class="section-sub" data-i18n="feed.sub">Freshest tracked posts. Synced from the X API once a day.</p>
+      </div>
+      <div class="feed-grid" id="feedGrid"></div>
+    </section>
+
+    <!-- ───────── hall of fame ───────── -->
+    <section class="section" id="fame">
+      <div class="section-head">
+        <h2 data-i18n="fame.title">Hall of Fame</h2>
+        <p class="section-sub" data-i18n="fame.sub">Every Monday the week is sealed: top three voices by score, plus the tweet the community voted for.</p>
+      </div>
+      <div class="fame-rows" id="fameRows"></div>
+    </section>
+
+    <!-- ───────── how it works ───────── -->
+    <section class="section" id="how">
+      <div class="section-head">
+        <h2 data-i18n="how.title">How the tracker works</h2>
+      </div>
+      <div class="how-grid">
+        <article class="how-card">
+          <p class="how-tag mono" data-i18n="how.c1tag">SYNC · DAILY</p>
+          <h3 data-i18n="how.c1h">One pull per day</h3>
+          <p data-i18n="how.c1p">The tracker calls the X API once every 24 hours and refreshes metrics for the current week. Light on rate limits, heavy on signal.</p>
+        </article>
+        <article class="how-card">
+          <p class="how-tag mono" data-i18n="how.c2tag">SCORE · WEIGHTED</p>
+          <h3 data-i18n="how.c2h">Effort beats noise</h3>
+          <p data-i18n="how.c2p">Reposts ×3, quotes ×2.5, replies ×2, likes ×1, plus 1 point per 1,000 views. Actions that take effort weigh more.</p>
+        </article>
+        <article class="how-card">
+          <p class="how-tag mono" data-i18n="how.c3tag">RESET · WEEKLY</p>
+          <h3 data-i18n="how.c3h">Monday, clean slate</h3>
+          <p data-i18n="how.c3p">Monday 00:00 UTC the week is archived to the Hall of Fame and the board starts from zero. Consistency wins over one viral day.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── about prismax ───────── -->
+    <section class="section about" id="about">
+      <div class="section-head">
+        <h2 data-i18n="about.title">What is PrismaX?</h2>
+        <p class="section-sub" data-i18n="about.sub">PrismaX is an AI robotics platform where people remotely operate real robots. Every session produces visual data that trains the models powering tomorrow's autonomous machines.</p>
+      </div>
+      <div class="flywheel">
+        <div class="fly-node"><span class="mono fly-num">01</span><h3 data-i18n="about.f1h">Teleoperation</h3><p data-i18n="about.f1p">Operators control real robot arms from anywhere through the browser.</p></div>
+        <div class="fly-arrow mono" aria-hidden="true">→</div>
+        <div class="fly-node"><span class="mono fly-num">02</span><h3 data-i18n="about.f2h">Data</h3><p data-i18n="about.f2p">Each session captures high-quality visual data — the scarcest fuel in physical AI.</p></div>
+        <div class="fly-arrow mono" aria-hidden="true">→</div>
+        <div class="fly-node"><span class="mono fly-num">03</span><h3 data-i18n="about.f3h">Models</h3><p data-i18n="about.f3p">Better data trains better models, which make teleoperation smoother. The loop closes.</p></div>
+      </div>
+      <div class="about-cta">
+        <a class="btn btn-solid" href="https://app.prismax.ai/" target="_blank" rel="noopener" data-i18n="about.cta">Try the teleop platform</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.line1">Community-built tracker. Not an official PrismaX product.</p>
+    <p class="mono footer-meta"><span data-i18n="footer.reset">RESET: MON 00:00 UTC</span> · <span data-i18n="footer.sync">SYNC: 1×/DAY</span></p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Placeholder mark: wireframe prism (swap this file with the real PrismaX logo) -->
+  <rect width="64" height="64" rx="6" fill="#202020"/>
+  <g stroke="#DFD8D0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 10 L52 44 L12 44 Z"/>
+    <path d="M32 10 L32 44" opacity="0.55"/>
+    <path d="M32 10 L12 44" opacity="0"/>
+    <path d="M22 27 L42 27" opacity="0.55"/>
+  </g>
+  <circle cx="32" cy="44" r="3.2" fill="#FFFFFF"/>
+</svg>
